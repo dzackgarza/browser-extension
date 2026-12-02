@@ -41,11 +41,15 @@ async function install(name, dependency, extraConfig = '', overrides = {}) {
   );
   fs.writeFileSync(join(cwd, '.yarnrc.yml'), `${config}\n${extraConfig}`);
   try {
-    const { stdout, stderr } = await exec(process.execPath, [yarn, 'install'], {
-      cwd,
-      env: { ...env, HOME: home, ...overrides },
-      timeout: 60_000,
-    });
+    const { stdout, stderr } = await exec(
+      process.execPath,
+      [yarn, 'install', '--no-immutable'],
+      {
+        cwd,
+        env: { ...env, HOME: home, ...overrides },
+        timeout: 60_000,
+      },
+    );
     return { cwd, status: 0, output: stdout + stderr };
   } catch (error) {
     if (typeof error.code !== 'number') {
