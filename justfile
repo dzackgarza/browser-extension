@@ -23,6 +23,7 @@ format:
 
 [private]
 test-commit:
+    node tools/check-dependency-policy.js
     make checkformatting
     make lint
 

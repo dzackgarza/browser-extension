@@ -58,6 +58,15 @@ See [Building the extension](docs/building.md) for more information.
 
 [client]: https://github.com/hypothesis/client/
 
+## Dependency policy
+
+The pinned Yarn configuration denies Git-protocol dependencies (the current
+lockfile needs none) and quarantines new npm versions for one day. These gates
+apply to new resolutions; existing locked dependencies remain installable.
+An intentional Git dependency requires a reviewed, specific repository pattern,
+not a wildcard, and corresponding policy-test changes. Run `node tools/check-dependency-policy.js` to exercise both
+controls against the pinned resolver without a remote package registry.
+
 ## Community
 
 Join us on Slack for discussion. Please see [our contact
